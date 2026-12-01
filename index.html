@@ -278,74 +278,6 @@
   }
   .case-next:hover strong { opacity: 0.5; }
 
-  /* ── DRAWERS (About, Services) ── */
-  .drawer { position: fixed; inset: 0; z-index: 200; pointer-events: none; }
-
-  .drawer-backdrop {
-    position: absolute; inset: 0;
-    background: #000; opacity: 0;
-    transition: opacity 0.4s ease;
-  }
-
-  .drawer-panel {
-    position: absolute; top: 0; right: 0; bottom: 0;
-    width: min(480px, 92vw);
-    background: var(--bg);
-    border-left: 1px solid var(--mid);
-    padding: 3rem 2.5rem;
-    overflow-y: auto;
-    transform: translateX(100%);
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-    display: flex; flex-direction: column; gap: 2rem;
-  }
-
-  .drawer.open { pointer-events: all; }
-  .drawer.open .drawer-backdrop { opacity: 0.25; }
-  .drawer.open .drawer-panel { transform: translateX(0); }
-
-  .drawer-close {
-    position: absolute; top: 1.5rem; right: 1.75rem;
-    background: none; border: none; cursor: pointer;
-    font-family: var(--mono); font-size: 0.66rem;
-    letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--fg); opacity: 0.5; transition: opacity 0.2s;
-  }
-  .drawer-close:hover { opacity: 1; }
-
-  .drawer-label {
-    font-family: var(--mono); font-size: var(--label);
-    letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.55;
-  }
-
-  .drawer-heading {
-    font-family: var(--helvetica); font-size: 0.9rem; font-weight: 700;
-    letter-spacing: 0.22em; text-transform: uppercase; margin-top: 0.35rem;
-  }
-
-  .drawer-divider { height: 1px; background: var(--mid); }
-
-  .drawer-tagline { font-size: 1.15rem; line-height: 1.55; opacity: 0.7; font-style: italic; }
-  .drawer-text { font-size: 0.98rem; line-height: 1.8; opacity: 0.8; }
-  .drawer-text p + p { margin-top: 1.25rem; }
-
-  .drawer-contact { margin-top: auto; padding-top: 1.75rem; border-top: 1px solid var(--mid); }
-  .drawer-contact .drawer-label { margin-bottom: 0.4rem; }
-  .drawer-contact a {
-    font-size: 0.98rem; color: var(--fg); text-decoration: none;
-    border-bottom: 1px solid var(--fg); padding-bottom: 1px; transition: opacity 0.2s;
-  }
-  .drawer-contact a:hover { opacity: 0.45; }
-
-
-  .services { list-style: none; }
-  .services li {
-    font-family: var(--serif);
-    font-size: clamp(1.6rem, 3vw, 2.1rem);
-    line-height: 1.15;
-    padding: 0.55rem 0;
-    border-bottom: 1px solid var(--mid);
-  }
-
   /* ── RESPONSIVE ── */
   @media (max-width: 640px) {
     :root { --bar-h: 56px; }
@@ -355,10 +287,6 @@
     /* bigger touch areas (44px) without changing how anything looks */
     .bar nav a, .brand { padding: 13px 0; }
     .case-back { padding: 14px 0; margin: -14px 0; }
-    .drawer-close { padding: 14px; margin: -14px; font-size: 0.7rem; }
-
-    .drawer-panel { padding: 2.25rem 1.5rem; }
-
     .case-facts { grid-template-columns: 1fr; gap: 1.5rem; }
     .case-gallery { columns: 1; }
     .case-next { flex-direction: column; gap: 0.5rem; }
@@ -381,7 +309,7 @@ try { if (/[?&]notrack\b/.test(location.search)) localStorage.setItem('umami.dis
 <script>
 /* ── ANALYTICS (Umami, cookieless) ──
    Pageviews: "/" = the board, "/work/<slug>" = each project, so the dashboard shows time per project.
-   Events: Drawer open, Contact click, Engaged (15s/1m/3m/10m of visible time), Leave (seconds on site). */
+   Events: Contact click, Engaged (15s/1m/3m/10m of visible time), Leave (seconds on site). */
 const esQ = [];
 function esSend(fn) { if (window.umami) { try { fn(window.umami); } catch (e) {} } else if (esQ.length < 20) esQ.push(fn); }
 (function flush(n) { if (window.umami) { esQ.splice(0).forEach(esSend); return; } if (n < 40) setTimeout(() => flush(n + 1), 500); })(0);
@@ -436,7 +364,6 @@ function mediaFail(el) {
   <a class="brand" href="#top">Evidence Studio</a>
   <nav>
     <a href="#work">Work</a>
-    <a id="services-trigger" href="#">Services</a>
     <a href="about/">About</a>
   </nav>
 </header>
@@ -480,8 +407,8 @@ function mediaFail(el) {
       <div class="project-fallback" style="display:none;"><span>images/ai/future-of-flower-creation.jpg</span></div>
     </div>
   </article>
-  <article class="project" role="button" tabindex="0" aria-label="Material Study"
-    data-slug="material-study" data-ratio="16/9"
+  <article class="project" role="button" tabindex="0" aria-label="(A) Tension"
+    data-slug="a-tension" data-ratio="16/9"
     data-type="Case Study" data-year="2026"
     data-what="Simulated fabric — swirl, bloop and weave — lit and graded as a short loop and a set of stills."
     data-for="Self-initiated — Evidence Studio."
@@ -489,29 +416,29 @@ function mediaFail(el) {
     data-tools="Blender · Cycles · DaVinci Resolve" data-credits=""
     data-slides='[
     {
-    "title": "Material Study",
+    "title": "(A) Tension",
     "meta": "Motion · 1600×900",
     "src": "videos/material/material_lost.mp4",
     "type": "video"
     },
     {
-    "title": "Material Study",
+    "title": "(A) Tension",
     "meta": "Swirl",
     "src": "images/material/material_01.jpg"
     },
     {
-    "title": "Material Study",
+    "title": "(A) Tension",
     "meta": "Bloop",
     "src": "images/material/material_02.jpg"
     },
     {
-    "title": "Material Study",
+    "title": "(A) Tension",
     "meta": "Weave",
     "src": "images/material/material_03.jpg"
     }
     ]'>
     <div class="project-media">
-      <img src="images/material/material_poster.jpg" alt="Material study — fabric" loading="lazy" onerror="mediaFail(this)">
+      <img src="images/material/material_poster.jpg" alt="(A) Tension — fabric" loading="lazy" onerror="mediaFail(this)">
       <video data-src="videos/material/material_lost.mp4" data-src-sm="videos/sm/material_lost.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
       <div class="project-fallback" style="display:none;"><span>images/material/material_01.jpg</span></div>
     </div>
@@ -724,27 +651,6 @@ function mediaFail(el) {
     <div class="case-gallery" id="case-gallery"></div>
   </div>
   <button class="case-next" id="case-next"><span>Next</span><strong id="case-next-title"></strong></button>
-</div>
-
-<!-- ── SERVICES ── -->
-<div class="drawer" id="services-drawer">
-  <div class="drawer-backdrop"></div>
-  <div class="drawer-panel">
-    <button class="drawer-close">Close ✕</button>
-    <p class="drawer-label">Services</p>
-    <ul class="services">
-      <li>Art Direction</li>
-      <li>Creative Direction</li>
-      <li>Marketing Strategies</li>
-      <li>Film Making</li>
-      <li>Photography</li>
-      <li>CGI</li>
-      <li>AI</li>
-    </ul>
-    <div class="drawer-contact">
-      <a href="mailto:evidencestudiocontact@gmail.com" data-umami-event="Contact click" data-umami-event-where="services">Start a project →</a>
-    </div>
-  </div>
 </div>
 
 <script>
@@ -976,7 +882,7 @@ function hideCase() {
   if (cases[currentCase]) cases[currentCase].el.focus({ preventScroll: true });
 }
 
-const SLUG_ALIASES = { 'future-of-flower-creation': 'synthetic-bloom' };   // old links keep working
+const SLUG_ALIASES = { 'future-of-flower-creation': 'synthetic-bloom', 'material-study': 'a-tension' };   // old links keep working
 const slugFromHash = () => { const s = location.hash.startsWith('#/') ? decodeURIComponent(location.hash.slice(2)) : ''; return SLUG_ALIASES[s] || s; };
 const indexOfSlug  = s => cases.findIndex(c => c.slug === s);
 
@@ -1006,18 +912,6 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && caseEl.cla
 
 /* arriving on a project link opens that project straight away */
 { const i = indexOfSlug(slugFromHash()); if (i >= 0) showCase(i); }
-/* ── DRAWERS ── */
-function openDrawer(d)  { esEvent('Drawer open', { drawer: d.id.replace('-drawer', '') }); d.classList.add('open'); document.body.style.overflow = 'hidden'; }
-function closeDrawers() { document.querySelectorAll('.drawer.open').forEach(d => d.classList.remove('open')); document.body.style.overflow = ''; }
-
-// arriving from the About page with "#services" opens the Services drawer
-if (location.hash === '#services') {
-  openDrawer(document.getElementById('services-drawer'));
-  history.replaceState(history.state, '', location.pathname + location.search);
-}
-document.getElementById('services-trigger').addEventListener('click', e => { e.preventDefault(); closeDrawers(); openDrawer(document.getElementById('services-drawer')); });
-document.querySelectorAll('.drawer-backdrop, .drawer-close').forEach(el => el.addEventListener('click', closeDrawers));
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeDrawers(); });
 </script>
 
 </body>
